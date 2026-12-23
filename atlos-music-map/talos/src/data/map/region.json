@@ -1,0 +1,62 @@
+{
+    "Valley_4": {
+        "coordZoom": 3,
+        "initialCenter": {
+            "lat": -625,
+            "lng": 375
+        },
+        "initialZoom": 2,
+        "subregions": [
+            "VL_1",
+            "VL_2",
+            "VL_3",
+            "VL_5",
+            "VL_6",
+            "VL_7"
+        ]
+    },
+    "Wuling": {
+        "coordZoom": 3,
+        "initialCenter": {
+            "lat": -1110,
+            "lng": 530
+        },
+        "initialZoom": 2,
+        "subregions": [
+            "WL_1",
+            "WL_2",
+            "WL_3",
+            "WL_4",
+            "WL_5",
+            "WL_6",
+            "WL_7",
+            "WL_8",
+            "WL_9",
+            "WL_10",
+            "WL_11",
+            "WL_16"
+        ]
+    },
+    "Dijiang": {
+        "coordZoom": 2,
+        "initialCenter": {
+            "lat": -500,
+            "lng": 500
+        },
+        "initialZoom": 0,
+        "subregions": [
+            "DJ_1"
+        ]
+    },
+    "Weekraid_1": {
+        "coordZoom": 2,
+        "initialCenter": {
+            "lat": -625,
+            "lng": 838
+        },
+        "initialZoom": 0,
+        "subregions": [
+            "ES_1"
+        ]
+    }
+}
