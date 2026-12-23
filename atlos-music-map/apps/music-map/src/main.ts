@@ -90,8 +90,8 @@ interface TilesMetaRegion {
     coverage: RegionMeta['coverage'];
 }
 
-const META = tilesMeta as unknown as {
-    regions: Record<string, TilesMetaRegion>;
+const META = {
+    regions: tilesMeta as unknown as Record<string, TilesMetaRegion>,
 };
 
 const container = document.getElementById('map') as HTMLDivElement;
