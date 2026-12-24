@@ -6,8 +6,9 @@
  * SmoothWheelZoom, CoverageBounds and coverage helpers unmodified.
  * Tiles are generated locally from the music map's own AKEData map
  * images (scripts/make_tiles.py); no Atlos private assets are used.
- * The parent page owns playback and sends zones/labels/jumps via
- * postMessage; this surface only renders and reports taps.
+ * The parent page owns playback and sends zones via postMessage;
+ * this surface only renders and reports taps. Full-map text
+ * labels and jump buttons are intentionally not rendered.
  */
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -98,7 +99,7 @@ const container = document.getElementById('map') as HTMLDivElement;
 let group = '';
 let selectedZoneId: string | null = null;
 let focusedCode: string | null = null;
-let showLabels = true;
+let showLabels = false;
 let showOutlines = true;
 let zones: ZoneShape[] = [];
 let regions: RegionRect[] = [];
@@ -197,10 +198,10 @@ function renderOverlays(): void {
             region.rect.left + region.rect.width,
             region.rect.top + region.rect.height,
         );
-        const focused = region.code === focusedCode;
+        // Invisible focus target only: no outer square frame.
         const rect = L.rectangle(L.latLngBounds(se, nw), {
-            color: focused ? 'rgba(0,230,118,0.55)' : 'transparent',
-            weight: focused ? 1 : 0,
+            color: 'transparent',
+            weight: 0,
             fillColor: '#ffffff',
             fillOpacity: 0,
             interactive: true,
@@ -260,64 +261,20 @@ function renderOverlays(): void {
         if (zone.unknown) polygon.bringToFront();
     }
 
-    if (showLabels) {
-        for (const label of labels) {
-            const icon = L.divIcon({
-                className: '',
-                html:
-                    `<span class="ef-map-label" style="font-size:${Math.round(
-                        (label.size ?? 20) * 0.62,
-                    )}px">${esc(label.text)}</span>`,
-                iconSize: [0, 0],
-            });
-            L.marker(core.pointFromPercent(label.x, label.y), {
-                icon,
-                interactive: false,
-                keyboard: false,
-            }).addTo(overlay);
-        }
-    }
-
-    for (const jump of jumps) {
-        const icon = L.divIcon({
-            className: '',
-            html:
-                `<span class="ef-jump" data-dir="${esc(jump.direction ?? 'right')}"` +
-                ` role="button" aria-label="${esc(jump.ariaLabel ?? jump.text)}">` +
-                '<span class="chevs" aria-hidden="true"><i></i><i></i><i></i></span>' +
-                `<span>${esc(jump.text)}</span></span>`,
-            iconSize: [0, 0],
-        });
-        const marker = L.marker(core.pointFromPercent(jump.x, jump.y), {
-            icon,
-            interactive: true,
-            keyboard: true,
-            title: jump.ariaLabel ?? jump.text,
-        });
-        marker.on('click', (e: L.LeafletMouseEvent) => {
-            L.DomEvent.stopPropagation(e.originalEvent);
-            if (dragged) return;
-            post({
-                type: 'ef-atlos:jump',
-                group,
-                target: jump.target,
-                targetArea: jump.targetArea ?? jump.text,
-                direction: jump.direction ?? 'right',
-                text: jump.text,
-            });
-        });
-        marker.addTo(overlay);
-    }
+    // No map text labels or jump buttons on the full map.
+    void showLabels;
+    void labels;
+    void jumps;
 }
 
 function applyState(msg: InitMessage | UpdateMessage): void {
     if (msg.zones) zones = msg.zones;
     if (msg.regions) regions = msg.regions;
-    if (msg.labels) labels = msg.labels;
-    if (msg.jumps) jumps = msg.jumps;
+    labels = [];
+    jumps = [];
     if ('selectedZoneId' in msg) selectedZoneId = msg.selectedZoneId ?? null;
     if ('focusedCode' in msg) focusedCode = msg.focusedCode ?? null;
-    if (typeof msg.showLabels === 'boolean') showLabels = msg.showLabels;
+    showLabels = false;
     if (typeof msg.showOutlines === 'boolean') showOutlines = msg.showOutlines;
     if (msg.lang) document.documentElement.lang = msg.lang;
 }

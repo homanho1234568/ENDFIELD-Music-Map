@@ -25,8 +25,8 @@ CRS.Simple camera model, continuous zoom, coverage-constrained
 smooth wheel zoom and coverage-admitted tile layer are upstream.
 
 **New** for the music map: `apps/music-map/src/main.ts` (zone
-polygons, explicit text labels, jump markers, postMessage
-bridge), `styles.css`, `index.html`, `vite.config.ts`,
+polygons, invisible region focus targets, postMessage bridge;
+no full-map text labels or jump buttons), `styles.css`, `index.html`, `vite.config.ts`,
 `scripts/make_tiles.py` (local tile pyramid generation) and
 `parent-bridge/atlos-bridge.js` (the parent page side of the
 bridge; the parent page itself is a separate work that only

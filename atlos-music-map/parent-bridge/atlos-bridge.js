@@ -112,11 +112,14 @@ function atlosPayload(groupId){
       }
     });
   }
+  /* 2026-12-24 user: full map shows no map text labels and no
+     jump buttons. Authored label/jump data stays in the picker
+     data above; it is simply not sent to the full-map surface. */
   return {
-    zones:zones, regions:regions, labels:labels, jumps:jumps,
+    zones:zones, regions:regions, labels:[], jumps:[],
     selectedZoneId:atlosSelectedZoneId(),
     focusedCode:viewing.map ? viewing.map.code : null,
-    showLabels:document.body.getAttribute("data-show-labels") === "on",
+    showLabels:false,
     showOutlines:document.body.getAttribute("data-show-outlines") === "on",
     lang:state.lang || "zh-TW"
   };
